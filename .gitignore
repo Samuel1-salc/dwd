@@ -1,0 +1,5 @@
+venv/*
+
+projetoDjango/projeto/tarefas*
+projetoDjango/projeto/static*
+projetoDjango/projeto/templates*

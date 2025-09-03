@@ -1,0 +1,87 @@
+{% load django_bootstrap5 %}
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Home - Lista de Tarefas</title>
+    {% bootstrap_css %}
+</head>
+
+<body>
+    <div class="container mt-5">
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h2 class="mb-0">Bem-vindo {{ nome }}!</h2>
+                        <a href="{% url 'tarefas:adicionar' %}" class="btn btn-success">
+                            <i class="bi bi-plus-circle"></i> Nova Tarefa
+                        </a>
+                    </div>
+                    <div class="card-body">
+                        {% if tarefas %}
+                        <div class="table-responsive">
+                            <table class="table table-striped table-hover">
+                                <thead class="table-dark">
+                                    <tr>
+                                        <th>Nome</th>
+                                        <th>Descrição</th>
+                                        <th>Situação</th>
+                                        <th>Data de Criação</th>
+                                        <th>Ações</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for tarefa in tarefas %}
+                                    <tr>
+                                        <td><strong>{{ tarefa.nome }}</strong></td>
+                                        <td>{{ tarefa.descricao|default:"Sem descrição" }}</td>
+                                        <td>
+                                            {% if tarefa.completo %}
+                                            <span class="badge bg-success">Completo</span>
+                                            {% else %}
+                                            <span class="badge bg-warning">Incompleto</span>
+                                            {% endif %}
+                                        </td>
+                                        <td>{{ tarefa.data_criacao|date:"d/m/Y H:i" }}</td>
+                                        <td>
+                                            <div class="btn-group" role="group">
+                                                <a href="{% url 'tarefas:editar' tarefa.id %}"
+                                                    class="btn btn-sm btn-outline-primary">
+                                                    <i class="bi bi-pencil"></i> Editar
+                                                </a>
+                                                <a href="{% url 'tarefas:remover' tarefa.id %}"
+                                                    class="btn btn-sm btn-outline-danger"
+                                                    onclick="return confirm('Tem certeza que deseja remover esta tarefa?')">
+                                                    <i class="bi bi-trash"></i> Remover
+                                                </a>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                        {% else %}
+                        <div class="text-center py-5">
+                            <div class="mb-3">
+                                <i class="bi bi-clipboard-x display-1 text-muted"></i>
+                            </div>
+                            <h4 class="text-muted">Nenhuma tarefa encontrada</h4>
+                            <p class="text-muted">Comece criando sua primeira tarefa!</p>
+                            <a href="{% url 'tarefas:adicionar' %}" class="btn btn-primary">
+                                <i class="bi bi-plus-circle"></i> Criar primeira tarefa
+                            </a>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% bootstrap_javascript %}
+</body>
+
+</html>
